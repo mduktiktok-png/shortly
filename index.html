@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shortly - Short Video World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
+header{height:65px;background:#111;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:5;border-bottom:1px solid #292929}
+.logo{font-size:25px;font-weight:bold;color:white}
+.logo span{color:red}
+.search{padding:11px 15px;border:1px solid #444;background:#222;color:white;border-radius:25px;width:40%;max-width:400px}
+button{cursor:pointer}
+header button,.action button{background:#252525;color:white;border:0;padding:10px 14px;border-radius:20px}
+.layout{display:flex}
+aside{width:190px;padding:20px 12px;border-right:1px solid #292929;min-height:calc(100vh - 65px)}
+aside button{display:block;width:100%;text-align:left;background:transparent;color:white;border:0;padding:15px;border-radius:9px;font-size:15px}
+aside button:hover{background:#292929}
+main{flex:1;padding:20px;min-width:0}
+.categories{display:flex;gap:10px;overflow:auto;margin-bottom:22px}
+.categories button{white-space:nowrap;background:#252525;color:white;border:0;border-radius:20px;padding:10px 17px}
+.categories button:first-child{background:white;color:black}
+h2{font-size:20px}
+.feed{display:flex;justify-content:center;gap:20px;align-items:center}
+.video-card{width:320px;max-width:100%;position:relative}
+.video-card video{width:100%;height:570px;object-fit:cover;background:#222;border-radius:15px}
+.details{position:absolute;bottom:15px;left:14px;right:14px;text-shadow:0 1px 5px black}
+.details p{font-size:14px}
+.action{display:flex;flex-direction:column;gap:13px}
+.action button{font-size:15px}
+.notice{text-align:center;color:#aaa;font-size:13px;margin-top:25px}
+footer{text-align:center;color:#777;padding:25px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:#202020;padding:25px;border-radius:15px;text-align:center;width:320px;max-width:100%}
+.modal-box button{background:red;color:white;border:0;border-radius:8px;padding:12px 20px}
+@media(max-width:650px){
+header{padding:0 12px}
+.logo{font-size:21px}
+.search{width:43%;font-size:12px}
+aside{display:none}
+main{padding:12px}
+.feed{gap:10px}
+.video-card{width:100%}
+.video-card video{height:calc(100dvh - 205px);min-height:390px;max-height:680px}
+.action{gap:8px}
+.action button{font-size:12px;padding:9px 7px}
+.categories{margin-bottom:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo"><span>▶</span> Shortly</div>
+<input class="search" id="search" placeholder="Search videos...">
+<button onclick="showLogin()">Login</button>
+</header>
+
+<div class="layout">
+<aside>
+<button>⌂ Home</button>
+<button>▶ Shorts</button>
+<button>⌕ Explore</button>
+<button onclick="showLogin()">♥ Liked Videos</button>
+<button onclick="showLogin()">＋ Upload Video</button>
+</aside>
+
+<main>
+<div class="categories">
+<button>All</button>
+<button>Comedy</button>
+<button>Music</button>
+<button>Education</button>
+<button>Gaming</button>
+<button>Travel</button>
+<button>Sports</button>
+</div>
+
+<h2>Short Videos</h2>
+
+<div class="feed">
+<div class="video-card">
+<video controls playsinline loop
+src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+</video>
+<div class="details">
+<strong>@ShortlyOfficial</strong>
+<p>Welcome to Shortly! Your short video world.</p>
+</div>
+</div>
+
+<div class="action">
+<button onclick="showLogin()">♥<br>Like</button>
+<button onclick="showLogin()">▣<br>Comment</button>
+<button onclick="shareVideo()">↗<br>Share</button>
+<button onclick="showLogin()">＋<br>Follow</button>
+</div>
+</div>
+
+<p class="notice">Watch videos freely. No account required!</p>
+</main>
+</div>
+
+<footer>© 2026 Shortly | Your Short Video World</footer>
+
+<div class="modal" id="loginModal">
+<div class="modal-box">
+<h2>Join Shortly!</h2>
+<p>Create a free account to like, comment and upload videos.</p>
+<button onclick="closeLogin()">Got it</button>
+<p onclick="closeLogin()" style="cursor:pointer;color:#aaa">Close</p>
+</div>
+</div>
+
+<script>
+function showLogin(){
+document.getElementById('loginModal').style.display='flex';
+}
+function closeLogin(){
+document.getElementById('loginModal').style.display='none';
+}
+function shareVideo(){
+if(navigator.share){
+navigator.share({title:'Shortly',text:'Watch videos on Shortly!'});
+}else{
+alert('Shortly - Share this website with your friends!');
+}
+}
+</script>
+
+</body>
+</html>
